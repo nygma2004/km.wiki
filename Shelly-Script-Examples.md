@@ -105,7 +105,7 @@ Shelly.call("HTTP.GET", { url: "http://192.168.1.91/rpc/Script.Start?id=1" },
 ```
 
 
-### Control two devices
+## Control two devices
 
 This script also listens to button down event on the first input and start/stops a script on another device (192.168.1.91) and also toggles the local output:
 
