@@ -5,6 +5,21 @@ Download the amd63 version, flash the ISO file on a pendrive and boot from the p
 
 Simple install not graphical install, SSH server, Web Server
 
-https://www.how2shout.com/linux/2-ways-to-add-users-to-sudoers-group-in-debian-11/
+https://www.cyberciti.biz/faq/add-new-user-account-with-admin-access-on-linux/
+
+https://linoxide.com/how-to-enable-ssh-on-debian/
+
+Node re bash script after installing curl
+
+node-red admin init
+sudo systemctl enable nodered.service
+
+
+static
+
+
+
+
+
 
 
