@@ -1,5 +1,3 @@
-## Shelly Script Examples
-
 This document contains a few Shelly Plus script examples. Scripts are a new feature in Shelly Plus devices that are available from the 0.9.0-beta2 firmware. Since this is a beta firmware you need to install it manually (will not get updated automatically). You can do it like any firmware update from the app or web interface under Device/Firmware.
 
 Official Shelly documentation can be found here: https://shelly-api-docs.shelly.cloud/gen2/Scripts/Tutorial
@@ -10,7 +8,7 @@ Examples below explained in detail in this video:
 
 [![Video](https://img.youtube.com/vi/9-EN1_-cM40/0.jpg)](https://www.youtube.com/watch?v=9-EN1_-cM40)
 
-### Simple flasher cycle
+## Simple flasher cycle
 
 This script toggles the relay (output 0) on and off. Both and off cycle is 1 second.
 
@@ -23,7 +21,7 @@ let timer_handle = Timer.set(1000,true,callback,null);
 ```
 
 
-### Asymmetric cycle
+## Asymmetric cycle
 
 This script toggles the relay (output 0) on and off. On time is 1 second, off time is 2 seconds.
 
@@ -50,7 +48,7 @@ callback(null);
 ```
 
 
-### Event handler
+## Event handler
 
 This script listens to button down even and starts and stops the asymetric cycle (see above)
 
@@ -92,7 +90,7 @@ function timercallback(userdata) {
 ```
 
 
-### Remote script call
+## Remote script call
 
 This script calls a 3rd party web service with a JSON response
 
@@ -153,7 +151,7 @@ let bool = false;
 ```
 
 
-### Public websevice call
+## Public websevice call
 
 This script calls a random public API which has a JSON response and toggles the output based on the value in the response.
 
