@@ -86,3 +86,11 @@ sudo apt-get install php-mysql
 sudo systemctl restart apache2
 ```
 
+I also prepared the `/home/xxx/sqlite` so it is accessible by root:
+```
+cd /home/xxx/
+sudo chmod 777 sqlite
+sudo chmod 777 sqlite/* (not needed if no subdirs)
+sudo chown root:root sqlite
+sudo chown root:root sqlite/* (not needed if no subdirs)
+```
