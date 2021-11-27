@@ -4,7 +4,7 @@ I will be installing the following on this machine:
 - Debian 11
 - Node-Red
 
-# Debian install
+## Debian install
 
 Download the latest version of Debian from the this link: [https://www.debian.org/distrib/netinst](https://www.debian.org/distrib/netinst)
 Download the amd64 version, flash the ISO file on a pendrive using for example with Etcher, and boot from the pendrive.
@@ -14,7 +14,7 @@ During the setup process you set up a non-root user which is like the pi user on
 
 I am not sure what I have done wrong, but SSH did not work after install. I followed [step 1-3 from this article](https://linoxide.com/how-to-enable-ssh-on-debian/).
 
-# Node-Red Install
+## Node-Red Install
 
 Installing Node-Red is very easy, we can just use the [bash script](https://nodered.org/docs/getting-started/raspberrypi) same as used to update Node-Red. I know normally we run the bash script without sudo, but I had to use sudo this time. I have to admit I don't know why. Also Debian does not include curl, so install curl first, it is explained in the linked article above.
 
@@ -50,4 +50,39 @@ Don't forget to add ',' at the end if this is not at the end of settings.
 
 And with this Node-Red setup is complete and it will run now.
 
+## Install Canvas
+
+There is one specific node I really like to use which is chart-image. This generates charts and saves them in PNG that I can send over Telegram or email, and that needs a few bits to install. First of all some prerequisite libraries:
+```
+sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev
+```
+Than the actual canvas:
+```
+npm install canvas
+```
+And finally I can add the node in Node-Red Palette Manager: `node-red-contrib-chart-image`.
+
+## SQLite and myphpAdmin
+
+My plan is to use InfluxDB and Grafana, but I still want to use SQLite for light database storage and also for all my existing flows.
+
+So first install SQLite:
+```
+sudo apt install sqlite3
+```
+And also create a folder for the database files: `/home/xxx/sqlite/`
+
+Now we need Apache2 web server with php support for the phpLightAdmin. Apache2 is already installed with Debian, so I need to add php. I just followed [this article](https://tecadmin.net/how-to-install-php-on-debian-11/).
+```
+sudo service apache2 restart
+```
+If you want to make sure that everything is working you can find a sample php file [in this article](https://randomnerdtutorials.com/how-to-install-phpliteadmin-database-in-a-raspberry-pi/). It was all working for me at this point.
+
+Now we can install phpmyAdmin to manage the SQLite databases. I followed [this article](https://computingforgeeks.com/install-phpmyadmin-with-apache-on-debian/) for that. 
+
+It looks like something has changes in mymsqli, but I managed to install with the below command and after restarting apache2 the phpmyAdmin screen loaded:
+```
+sudo apt-get install php-mysql
+sudo systemctl restart apache2
+```
 
