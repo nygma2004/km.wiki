@@ -30,10 +30,23 @@ And to make sure Node-Red starts at system boot, I also executed this:
 sudo systemctl enable nodered.service
 ```
 
-static
+The admin init takes care of a lot of things in the settings.js but I wanted to make a few more changes. This is found in the /home/xxx/.node-red/ folder.
 
+I am using httpStatic folder a lot, and I wanted to use it here as well. This is a question in the admin init as well, but this is how you enable in the settings.js. Of course xxx is your userid.
+```
+    httpStatic: '/home/xxx/node-red-static/',
+```
 
+And I also wanted to change the default context storage, so default is the memory storage, but file storage is also possible:
+```
+    contextStorage: {
+      default: "memoryOnly",
+      memoryOnly: { module: 'memory' },
+      file: { module: 'localfilesystem' }
+    }
+```
 
+Don't forget to add ',' at the end if this is not at the end of settings.
 
 
 
