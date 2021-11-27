@@ -94,3 +94,4 @@ sudo chmod 777 sqlite/* (not needed if no subdirs)
 sudo chown root:root sqlite
 sudo chown root:root sqlite/* (not needed if no subdirs)
 ```
+And finally install the SQlite node in Node-Red: `node-red-node-sqlite`.
