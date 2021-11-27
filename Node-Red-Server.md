@@ -14,6 +14,11 @@ During the setup process you set up a non-root user which is like the pi user on
 
 I am not sure what I have done wrong, but SSH did not work after install. I followed [step 1-3 from this article](https://linoxide.com/how-to-enable-ssh-on-debian/).
 
+Also I executed the following command that disabled, sleep, hibernation and suspend mode on my server, as it was going into sleep mode:
+```
+sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+```
+
 ## Node-Red Install
 
 Installing Node-Red is very easy, we can just use the [bash script](https://nodered.org/docs/getting-started/raspberrypi) same as used to update Node-Red. I know normally we run the bash script without sudo, but I had to use sudo this time. I have to admit I don't know why. Also Debian does not include curl, so install curl first, it is explained in the linked article above.
@@ -95,3 +100,11 @@ sudo chown root:root sqlite
 sudo chown root:root sqlite/* (not needed if no subdirs)
 ```
 And finally install the SQlite node in Node-Red: `node-red-node-sqlite`.
+
+
+phpLiteAdmin meg nem mukodik
+```
+sudo apt-get update
+sudo apt-get install phpliteadmin
+sudo service apache2 restart
+```
