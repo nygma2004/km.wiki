@@ -48,6 +48,6 @@ And I also wanted to change the default context storage, so default is the memor
 
 Don't forget to add ',' at the end if this is not at the end of settings.
 
-
+And with this Node-Red setup is complete and it will run now.
 
 
