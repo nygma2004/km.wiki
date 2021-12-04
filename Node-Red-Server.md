@@ -69,7 +69,7 @@ And finally I can add the node in Node-Red Palette Manager: `node-red-contrib-ch
 
 ## SQLite and myphpAdmin
 
-My plan is to use InfluxDB and Grafana, but I still want to use SQLite for light database storage and also for all my existing flows.
+My plan is to use InfluxDB and Grafana, but I still want to use SQLite for light database storage and also for all my existing flows. And I made an issue here, I installed myphpAdmin, and only after I realized that I need phpLiteAdmin. phpLiteAdmin is designed for SQLite databased, myphpAdmin is for more "traditional" databases. Still, I left this in the document, you decide which one you need.
 
 So first install SQLite:
 ```
