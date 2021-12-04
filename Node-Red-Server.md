@@ -152,3 +152,12 @@ And finally we need to restart mosquitto to it re-reads the new configuration. E
 pgrep mosquitto
 sudo kill -9 PID
 ```
+
+## InfluxDB
+
+Besides SQLite I want to use InfluxDB for primary storage of time series data, and Grafana to display the results. These components are available as docker images and well, but I decided to install everything manually. Just execute the first 3 commands on this [installation page](https://docs.influxdata.com/influxdb/v1.8/introduction/install/) and that will install InfluxDB. Test yours server to make sure it is working by going though the command line examples in this [getting started](https://docs.influxdata.com/influxdb/v1.8/introduction/get-started/) page. So far I have not changed the configuration, but equally, I am not planning on opening the database for outside access.
+
+## Grafana
+
+Grafana will be used for reporting and dashboarding functions. Please open this article on [installing Grafana for Debian](https://grafana.com/docs/grafana/latest/installation/debian/) and follow the `To install the latest Enterprise edition` section, but note to only execute the `Add this repository for stable releases` and not the beta. Once that is done, follow the instructions in the `Start the server with systemd` section. Once that is done as well, you should be able to launch Grafana on `http://192.168.xxx.xxx:3000/` logging in with admin/admin and change the default password during the first logon.
+
