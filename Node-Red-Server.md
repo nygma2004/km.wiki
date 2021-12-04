@@ -91,6 +91,7 @@ sudo apt-get install php-mysql
 sudo systemctl restart apache2
 ```
 
+
 I also prepared the `/home/xxx/sqlite` so it is accessible by root:
 ```
 cd /home/xxx/
@@ -102,9 +103,20 @@ sudo chown root:root sqlite/* (not needed if no subdirs)
 And finally install the SQlite node in Node-Red: `node-red-node-sqlite`.
 
 
-phpLiteAdmin meg nem mukodik
+## phpLiteAdmin
+
+Does not work:
 ```
 sudo apt-get update
 sudo apt-get install phpliteadmin
 sudo service apache2 restart
 ```
+It looks like the current version of phpliteadmin does not work correctly with php8. It is not yet fixed in the current release, but I was able to fix this with dev version. This is documented in this [issue](https://bitbucket.org/phpliteadmin/public/issues/391/not-compatible-with-the-current-version-of). So I downloaded the dev version and overwritten the installed files in `/usr/share/phpliteadmin`.
+```
+cd /usr/share/phpliteadmin/
+sudo wget https://www.phpliteadmin.org/phpliteadmin-dev.zip
+sudo unzip phpliteadmin-dev.zip
+```
+And maybe it is also related to the php version, but I also had to make a small change in: `/etc/apache2/conf-enabled/phpliteadmin.conf` file. I have removed the `<IfModule...` and `</IfModule>` section around the `Alias` line. And after that restart apache2 with `sudo service apache2 restart`.
+
+Finally edit the `/user/share/phpliteadmin/phpliteadmin.config.php` file. I uncommented the password and set a password for the liteadmin and also set the `/home/xxx/sqlite` folder that I have created to store my SQLite files.
