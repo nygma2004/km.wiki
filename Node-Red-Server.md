@@ -120,3 +120,35 @@ sudo unzip phpliteadmin-dev.zip
 And maybe it is also related to the php version, but I also had to make a small change in: `/etc/apache2/conf-enabled/phpliteadmin.conf` file. I have removed the `<IfModule...` and `</IfModule>` section around the `Alias` line. And after that restart apache2 with `sudo service apache2 restart`.
 
 Finally edit the `/user/share/phpliteadmin/phpliteadmin.config.php` file. I uncommented the password and set a password for the liteadmin and also set the `/home/xxx/sqlite` folder that I have created to store my SQLite files.
+
+## MQTT
+
+Obviously we need MQTT to talk to local devices. These lines will install the MQTT server. When you issue the last command you should see the MQTT Broker service as `active (running)`.
+
+```
+sudo apt install mosquitto mosquitto-clients
+sudo systemctl enable mosquitto
+sudo systemctl status mosquitto
+```
+
+Now, let's configure the MQTT broker, edit `/etc/mosquitto/mosquitto.conf` and add the following two lines at the end of the file:
+```
+listener 1883
+allow_anonymous false
+password_file /etc/mosquitto/pwfile
+```
+Now, we need to set up the password file
+```
+cd /etc/mosquitto/
+sudo nano pwfile
+```
+Just press Ctrl+O and Ctrl+X to save the empty file.
+And now save a MQTT user and password into the password file. XXX is the username and YYY is the password:
+```
+sudo mosquitto_passwd -b /etc/mosquitto/pwfile XXX YYY
+```
+And finally we need to restart mosquitto to it re-reads the new configuration. Execute the first command which will return a number and replace PID with that number is the second command:
+```
+pgrep mosquitto
+sudo kill -9 PID
+```
