@@ -161,3 +161,12 @@ Besides SQLite I want to use InfluxDB for primary storage of time series data, a
 
 Grafana will be used for reporting and dashboarding functions. Please open this article on [installing Grafana for Debian](https://grafana.com/docs/grafana/latest/installation/debian/) and follow the `To install the latest Enterprise edition` section, but note to only execute the `Add this repository for stable releases` and not the beta. Once that is done, follow the instructions in the `Start the server with systemd` section. Once that is done as well, you should be able to launch Grafana on `http://192.168.xxx.xxx:3000/` logging in with admin/admin and change the default password during the first logon.
 
+## System Monitoring
+
+On my old RaspberryPi server, I used to monitor the CPU temperature and I wanted to do the same. So I installed a few monitoring packages so I can import the data into Node-Red:
+```
+sudo apt install hddtemp lm-sensors
+```
+You can check temperature sensors using command `sensors` and hdd temperature using command `sudo hddtemp /dev/sda`. All is explained in [this article](https://phoenixnap.com/kb/linux-cpu-temp). I will be using this to extend my system monitoring components in Node-Red. Btw, `sensors -j` returns the information in json format :)
+
+
