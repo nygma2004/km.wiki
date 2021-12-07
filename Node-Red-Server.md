@@ -173,7 +173,7 @@ Running hddtemp requires sudo and with the current setting it needs a password t
 ```
 sudo visudo
 ```
-and replace the line we added in the beginning. So the existing line:
+and replace the line we added in the beginning. 'xxx' is obviously your userid. So the existing line:
 ```
 xxx     ALL=(ALL:ALL) ALL
 ```
