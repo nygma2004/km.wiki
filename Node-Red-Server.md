@@ -169,4 +169,16 @@ sudo apt install hddtemp lm-sensors
 ```
 You can check temperature sensors using command `sensors` and hdd temperature using command `sudo hddtemp /dev/sda`. All is explained in [this article](https://phoenixnap.com/kb/linux-cpu-temp). I will be using this to extend my system monitoring components in Node-Red. Btw, `sensors -j` returns the information in json format :)
 
-
+Running hddtemp requires sudo and with the current setting it needs a password to use sudo. So I added this to no password list in visudo. Enter this command:
+```
+sudo visudo
+```
+and replace the line we added in the beginning. So the existing line:
+```
+xxx     ALL=(ALL:ALL) ALL
+```
+to
+```
+xxx     ALL=(ALL) NOPASSWD:/usr/sbin/hddtemp
+```
+This will allow hddtemp to be executed with sudo but without a password. That will allow this command to be executed from an exec node in Node-Red.
