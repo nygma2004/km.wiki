@@ -1,6 +1,7 @@
 This document is part of the my [Node-Red Server setup](https://github.com/nygma2004/km/wiki/Node-Red-Server), but the topic of time series database and reporting is a big enough subject to warrant a separate document.
 
 There is a lot of information related to setting up these components and get them connected together which I made a video of. I only use this document to capture the key details and make it easier for you to copy and paste commands.
+
 [![Prototype](https://img.youtube.com/vi/gEIgg5zHuIU/0.jpg)](https://www.youtube.com/watch?v=gEIgg5zHuIU)
 
 ## InfluxDB
