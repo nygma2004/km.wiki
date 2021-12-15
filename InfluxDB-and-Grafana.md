@@ -166,3 +166,116 @@ Once you have done that, go to Grafana and set up a new database connection to I
 - Database: the name of the database you specified in the dbrp step above
 - User and Password is the same entered in the Auth section
 - HTTP Method: GET
+
+## Additional System Monitoring
+
+Since we have Telegraf installed, I thought we can use it to monitor some additional stuff. First I installed `lm-sensors` that can read temperature sensors in my computer. What this can return will depend on your computer, in my Inter based PC I have CPU temperature per core, ACPI and ISA temperature  as well. For a RaspberryPi there will most probably just a single processor temperature. The second is `hddtemp` which returns temperature data from hard disks or SSD drives in my case.
+
+You can follow the entire process in this video:
+
+[![Telegraf setup](https://img.youtube.com/vi/gEIgg5zHuIU/0.jpg)](https://www.youtube.com/watch?v=gEIgg5zHuIU)
+
+### Installing packages
+
+Issue the following from your command line:
+```
+sudo apt install hddtemp lm-sensors
+```
+You can check temperature sensors using command `sensors` and hdd temperature using command `sudo hddtemp /dev/sda`. All is explained in [this article](https://phoenixnap.com/kb/linux-cpu-temp). I will be using this to extend my system monitoring components in Node-Red. Btw, `sensors -j` returns the information in json format :)
+
+Running hddtemp requires sudo and with the current setting it needs a password to use sudo. So I added this to no password list in visudo. Enter this command:
+```
+sudo visudo
+```
+and replace the line we added in the beginning. 'xxx' is obviously your userid. So the existing line:
+```
+xxx     ALL=(ALL:ALL) ALL
+```
+to
+```
+xxx     ALL=(ALL) NOPASSWD:/usr/sbin/hddtemp
+```
+This will allow hddtemp to be executed with sudo but without a password. That will allow this command to be executed from an exec node in Node-Red.
+
+### Directory usage monitoring
+
+I also wanted to set up directory usage monitoring and for that I followed [this article](https://stackoverflow.com/questions/44386205/how-to-monitor-the-size-of-a-directory-via-telegraf) from StackOverflow. I used answer 9 and 11.
+
+First create a directory and a bash script:
+```
+sudo sudo mkdir /etc/telegraf/scripts
+sudo nano /etc/telegraf/scripts/disk-usage.sh
+```
+Add this to the bash script and save:
+```
+#!/bin/bash
+
+echo "["
+du -ks "$@" | awk '{if (NR!=1) {printf ",\n"};printf "  { \"directory_size_kilobytes\": "$1", \"path\": \""$2"\" }";}'
+echo
+echo "]"
+```
+Add execute right for this file:
+```
+sudo chmod 755 /etc/telegraf/scripts/disk-usage.sh
+```
+
+Add the telegraf user to the influx group:
+```
+sudo usermod --groups influxdb --append telegraf
+```
+And add this command to crontab to update access on any newly created file in influx:
+```
+sudo crontab -e
+```
+And add this at the end:
+```
+10 * * * * chmod -R g+rX /var/lib/influxdb/data > /var/log/influxdb/chmodfix.log 2>&1
+```
+
+### Setting up the Telegraf config
+
+Above we created the basic Telegraf config and now I added the following to the `telegraf.conf` file. See above how to edit it. I added the below lines at the end of the file:
+
+This section add temperature monitoring by lm-sensors. I set it to update every 30 seconds:
+```
+# Monitor sensors, requires lm-sensors package
+[[inputs.sensors]]
+  interval="30s"
+  ## Remove numbers from field names.
+  ## If true, a field name like 'temp1_input' will be changed to 'temp_input'.
+  # remove_numbers = true
+
+  ## Timeout is the maximum amount of time that the sensors command can run.
+  # timeout = "5s"
+```
+
+Hard drive and SDD temperature monitoring:
+```
+[[inputs.hddtemp]]
+  interval="30s"
+```
+
+Disk usage monitoring. Here I added 3 directories to monitor. Of course change xxx with your userid:
+```
+# Get disk usage for multiple directories
+[[inputs.exec]]
+  commands = [ "/etc/telegraf/scripts/disk-usage.sh /var/lib/influxdb/data /home/xxx /var/lib/grafana" ]
+  timeout = "5s"
+  name_override = "du"
+  name_suffix = ""
+  data_format = "json"
+  tag_keys = [ "path" ]
+  interval = "10m"
+```
+
+And finally these two entries will collect network traffic information that is displayed in the sample dashboard.
+```
+[[inputs.net]]
+[[inputs.netstat]]
+```
+
+### Finalizing the dashboard
+
+You can watch my video for that, nothing needs to be noted down for those steps.
+
