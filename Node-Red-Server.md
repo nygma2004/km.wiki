@@ -179,6 +179,39 @@ sudo service apache2 reload
 
 Let's Encrypt certificates expire after 90 days. You can set up a job to do that, but since my Apache is not open from the internet, I just wait for the reminder email and do thee renewal manually.
 
+## PiVPN Install
 
+I know my machine is not a RaspberryPI any more, but I got used to PiVPN so I will use it here as well. The installation steps change from different version, so I document what the current intall is doing right now. First run the install:
+```
+curl -L https://install.pivpn.io | bash
+```
+The installation goes something like that:
+- There are screens about using static IP. I assume you have configured your Linux to use static IP already. If not you should do it now.
+- Select your user which will run pivpn.
+- Wireguard or OpenVPN: OpenVPN
+- Installation mode screen: No
+- Default openvpn Port: do not leave it on the default port, pick a random port for yourself. And you will need to open this port on your router to point to your server.
+- DNS provider: it is up to you, I picked Custom and added the DNS server from my ISP.
+- Public IP or DNS: DNS Entry and provide your DDNS name on the next screen
+- Enabled unattended upgrades: I said yes, just be aware that will reboot your server from time-to-time.
 
+At this point the installation is complete and the script recommends to reboot the computer. Before I do that, I edited the `server.conf` file which in `/etc/openvpn` folder. In my version I added the following between the `push "block-outside-dns"` and `client-to-client` lines:
+```
+# Override the Client default gateway by using 0.0.0.0/1 and
+# 128.0.0.0/1 rather than 0.0.0.0/0. This has the benefit of
+# overriding but not wiping out the original default gateway.
+# push "redirect-gateway def1"
+# Add route to Client routing table for the OpenVPN Server
+push "route 10.8.0.1 255.255.255.255"
+# Add route to Client routing table for the OpenVPN Subnet
+push "route 10.8.0.0 255.255.255.0"
+# Local subnet
+push "route 192.168.1.0 255.255.255.0"
+```
+So here, the default `push "redirect-gateway def1"` line is commented and some other routing lines added. What is important that for me the server address is `10.8.0.0` (defined above in the file), hence the `10.8.0.1` and `10.8.0.0` references. Also my home network is in `192.168.1.x` which is what is in my last line. So if your subnet is in a different range, adjust the last line accordingly.
 
+And now you can generate your clients by issuing:
+```
+pivpn add
+```
+Here you can create a client for your laptop, phone. For each you give a name and password. This will generate an ovpn file for each, and place it in the `/home/xxx/ovpns` folder. You can download these files to your laptop and phone, and when you install the OpenVPN Connect app for Windows or Android, you can set up the VPN connection by browsing this file and providing your password.
