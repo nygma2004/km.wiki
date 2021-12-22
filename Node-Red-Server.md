@@ -155,6 +155,29 @@ pgrep mosquitto
 sudo kill -9 PID
 ```
 
+## Let's Encrypt SSL Certificate
+
+I have requested a Let's encrypt SSL Certificate for my previous server, and even though I am not using it right now, I would like to keep this renewed. So I installed it here. First install certbot:
+```
+sudo apt-get install certbot
+```
+When I ran the next step (according to [the documentation](https://www.snel.com/support/lets-encrypt-on-debian-9-with-apache-webserver/)), it failed, but I managed to get it working by installing this:
+```
+sudo apt-get install python3-certbot-apache
+```
+And finally, install the certificate on Apache:
+```
+sudo certbot --apache
+```
+This will ask for your email address and the domain for this server. This assumes that you have a DDNS account registered, and for example your router is getting this DDNS account updated with your IP. Also don't forget to open port 80 on your router, because the setup script will wait for the verification call back from Let's Encrypt to your server. So Apache should be accessible from outside.
+I usually have port 80 forwarding turned off, and I only turn it on for this (and when certificate renewal is required in the future).
+
+And finally reload Apache:
+```
+sudo service apache2 reload
+```
+
+Let's Encrypt certificates expire after 90 days. You can set up a job to do that, but since my Apache is not open from the internet, I just wait for the reminder email and do thee renewal manually.
 
 
 
