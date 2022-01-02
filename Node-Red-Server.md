@@ -215,3 +215,16 @@ And now you can generate your clients by issuing:
 pivpn add
 ```
 Here you can create a client for your laptop, phone. For each you give a name and password. This will generate an ovpn file for each, and place it in the `/home/xxx/ovpns` folder. You can download these files to your laptop and phone, and when you install the OpenVPN Connect app for Windows or Android, you can set up the VPN connection by browsing this file and providing your password.
+
+## Homer Dashboard
+
+I stumbled upon this [video from Wolfgang](https://www.youtube.com/watch?v=f5jNJDaztqk) on what he has on his home server. There is a tons of content on this video, most of them I don't even understand. But I picked up this Homer dashboard which I found very useful. I already have tons of services running  on my server, so it would be nice add them to a dashboard.
+
+You can find [Homer here.](https://github.com/bastienwirtz/homer). The great think about this, that this is a simple HTML, Javascript, Node.js. And it runs under Apache as well which I have already installed. I just downloaded and unzipped it straight in my Apache www root folder:
+```
+cd /var/www/html
+wget https://github.com/bastienwirtz/homer/releases/latest/download/homer.zip
+unzip homer.zip
+```
+To get started you can download 
+
