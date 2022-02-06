@@ -230,5 +230,44 @@ To get started you can download my [config.yml](https://github.com/nygma2004/km/
 
 You can find all further details in this video:
 
-ADD VIDEO LINK HERE
+[![Homer Dashboard](https://img.youtube.com/vi/Di5hJj2Zfag/0.jpg)](https://www.youtube.com/watch?v=Di5hJj2Zfag)
 
+## Zigbee2MQTT
+
+Before we start, here is a tip: for this we will use a USB Zigbee coordinator, and configure the USB name. This is usually something like `/dev/tty0`. But if you have multiple USB devices, sometimes they change tty0 or tty1 and all of sudden stuff stop working after a reboot.
+So issue this in the terminal:
+```
+ls /dev/serial/by-id
+```
+And this will show all the ID of USB devices. So instead of `/dev/tty0` you can refer to them by `/dev/serial/by-id/xxxxx`.
+
+For this you need a Zigbee coordinator. I use [Sonoff Zigbee 3.0 Dongle Plus](https://sonoff.tech/product/diy-smart-switch/sonoff-dongle-plus/). Just plug it into the USB port of your server running Node-Red.
+
+Install the Zigbee2MQTT program, I just followed the [instructions here](https://www.zigbee2mqtt.io/guide/installation/01_linux.html#installing).
+
+Once it is done, edit the configuration file:
+```
+nano /opt/zigbee2mqtt/data/configuration.yaml
+```
+This is how the front of mine looks like:
+```
+homeassistant: false
+permit_join: false
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://localhost
+  user: xxx
+  password: xxx
+serial:
+  port: >-
+    /dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_00803149c119ec11a60074e5f01c6>
+frontend:
+  port: 8085
+```
+I don't use Home Assistant, hence the first line is false. I also disable devices automatically joining, hence set that to false. In the MQTT section fill the username and password for yours. Next in the serial section I added the ID of my Zigbee coordinator using the method mentioned above. Also I added this frontend port section. You can pick a different port if you want to.
+
+Do not forget to carry out the rest of the steps in the installation instructions.
+
+Do not forget to remember this link for later: [update Zigbee2MQTT](https://www.zigbee2mqtt.io/guide/installation/01_linux.html#for-later-update-zigbee2mqtt-to-the-latest-version). You will need this if you have some new zigbee devices which are not supported your version and you need to update to the latest.
+
+ADD VIDEO LINK HERE
