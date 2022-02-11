@@ -270,4 +270,4 @@ Do not forget to carry out the rest of the steps in the installation instruction
 
 Do not forget to remember this link for later: [update Zigbee2MQTT](https://www.zigbee2mqtt.io/guide/installation/01_linux.html#for-later-update-zigbee2mqtt-to-the-latest-version). You will need this if you have some new zigbee devices which are not supported your version and you need to update to the latest.
 
-ADD VIDEO LINK HERE
+[![Homer Dashboard](https://img.youtube.com/vi/G1KQtOCzzgQ/0.jpg)](https://www.youtube.com/watch?v=G1KQtOCzzgQ)
