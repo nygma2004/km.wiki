@@ -1,0 +1,1 @@
+This is page stores my example files I showed in my SAP GUI scripting videos. I originally shared these files on Google Drive, but some of you may not be able to access it as Google Drive is blocked in some organizations.
