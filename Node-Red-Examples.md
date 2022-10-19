@@ -4,10 +4,12 @@ Please use the navigation on the right to jump to relevant section.
 This flow is part of my Telegram flow in Node-Red that now handles my Node-Red communication with Telegram. I do most of my Node-Red messaging via Telegram, I find it easier than using Dashboard and for Telegram I don't need to open up my server to the Internet.
 
 You can watch the full story of this integration here:
-https://youtu.be/wR1zWroRtCg
+
+[![Telegram integration](https://img.youtube.com/vi/wR1zWroRtCg/0.jpg)](https://www.youtube.com/watch?v=wR1zWroRtCg)
 
 And the details of this program can be found in this video:
-https://youtu.be/rfiW2LU0Fbs
+
+[![Telegram Scheduler](https://img.youtube.com/vi/rfiW2LU0Fbs/0.jpg)](https://www.youtube.com/watch?v=rfiW2LU0Fbs)
 
 First piece is the Scheduler function node that needs to be tied into all the function node that provide the response in Telegram. The Link Out node links to the Telegram Sender node to send the messages out:
 ````
