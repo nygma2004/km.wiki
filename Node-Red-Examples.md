@@ -309,7 +309,7 @@ And this flow below sets up the Scheduler config and also provides the actual sc
 ]
 ````
 
-# Simple Scheduler in Telegram
+# Re-Scheduling in the Telegram Scheduler
 
 I added a rescheduling function to the flow above so once a schedule is executed it can be rescheduled very easily. You can watch the explanation in details here:
 
