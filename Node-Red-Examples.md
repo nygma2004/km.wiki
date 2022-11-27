@@ -424,7 +424,7 @@ And finally changes to the "Scheduler" node to handle all the replies (reschedul
 ]
 ````
 
-## Modbus Communication in Node-Red done right
+# Modbus Communication in Node-Red done right
 
 I have been using modbus in Node-Red for a long time, and always had small connection and reliability issues. Until I found out that I was doing it the wrong way. In this video I talk about using flex-getter and flex-write nodes to queue messages correctly. And for those complex cases, I built a bespoke queue function node.
 
