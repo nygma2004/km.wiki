@@ -721,3 +721,365 @@ Example flow that I explained in the flow:
     }
 ]
 ````
+
+# Generate graphs dynamically from Telegram
+
+I build a simple "conversation engine" in Telegram which asks you a couple of questions on what data to select from InfluxDB and generates a graph at the end.
+
+[![On-Demand graphs in Telegram](https://img.youtube.com/vi/exaMw7SDUkw/0.jpg)](https://www.youtube.com/watch?v=exaMw7SDUkw)
+
+This is the main flow as explained in the video above. Also please scroll up two sections above where I posted the changes to the "Language Processing" node to include the changes about the session handling.
+````
+[
+    {
+        "id": "fce8e0dea57fd66b",
+        "type": "function",
+        "z": "661be9dfd2de4740",
+        "name": "Graph",
+        "func": "// Set the required access for this function here\nvar checklevel = 2;\n\nlet now = new Date();\n\n// Handle the help request\nif (msg.originalMessage.help) {\n    // only add the help command if the user has access to execute it\n    if (msg.originalMessage.from.accesslevel >= checklevel) {\n        msg.payload.content = msg.payload.content + \"\\r\\ngraph: generate graph from sensor data stored in InfluxDB\";  \n    }\n    return [null,null,msg];\n}\n\n// Check if the current message contains this function\nif (msg.originalMessage.command===\"graph\") {\n    // check if the user has access to execute this function\n    if (msg.originalMessage.from.accesslevel >= checklevel) {\n        // user has access to run the \n\n        // Check the user session\n        let sessiondata = flow.get(\"sessiondata\");\n        // Check session data for graph\n        if (sessiondata[msg.originalMessage.from.id].graph===undefined) {\n            // no session data so far, it needs to be created\n            sessiondata[msg.originalMessage.from.id].graph = {\"step\": 1, \"lastseen\": now.getTime()};\n            sessiondata[msg.originalMessage.from.id].context = \"graph\";\n            flow.set(\"sessiondata\",sessiondata);\n            msg.payload = sessiondata[msg.originalMessage.from.id].graph;\n            return [msg,null,null];  \n        } else {\n            if (sessiondata[msg.originalMessage.from.id].graph.step === 1) {\n\n                sessiondata[msg.originalMessage.from.id].graph.step = 2;\n                sessiondata[msg.originalMessage.from.id].graph.lastseen = now.getTime();\n                sessiondata[msg.originalMessage.from.id].graph.device = msg.payload.content;\n                sessiondata[msg.originalMessage.from.id].context = \"graph\";\n                flow.set(\"sessiondata\", sessiondata);\n                msg.query = \"from(bucket: \\\"nodered\\\")  |> range(start: -24h)  |> filter(fn: (r) => r._measurement == \\\"sensors\\\")  |> filter(fn: (r) => r.device == \\\"\" + msg.payload.content + \"\\\")  |> keep(columns: [\\\"_field\\\"])  |> distinct(column: \\\"_field\\\")  |> keep(columns: [\\\"_value\\\"])\";\n                msg.payload = sessiondata[msg.originalMessage.from.id].graph;\n                return [msg, null, null];\n\n            }\n            /*\n            if (sessiondata[msg.originalMessage.from.id].graph.step === 2) {\n\n                sessiondata[msg.originalMessage.from.id].graph.step = 3;\n                sessiondata[msg.originalMessage.from.id].graph.lastseen = now.getTime();\n                sessiondata[msg.originalMessage.from.id].graph.field = msg.payload.content;\n                sessiondata[msg.originalMessage.from.id].context = \"graph\";\n                flow.set(\"sessiondata\", sessiondata);\n                msg.payload = sessiondata[msg.originalMessage.from.id].graph;\n                return [msg, null, null];\n            }\n            */\n            if (sessiondata[msg.originalMessage.from.id].graph.step === 2) {\n\n                sessiondata[msg.originalMessage.from.id].graph.step = 4;\n                sessiondata[msg.originalMessage.from.id].graph.lastseen = now.getTime();\n                sessiondata[msg.originalMessage.from.id].graph.field = msg.payload.content;\n                sessiondata[msg.originalMessage.from.id].context = \"graph\";\n                msg.query = \"from(bucket: \\\"nodered\\\")   |> range(start: -24h)  |> filter(fn: (r) => r[\\\"_measurement\\\"] == \\\"sensors\\\")   |> filter(fn: (r) => r[\\\"device\\\"] == \\\"\" + sessiondata[msg.originalMessage.from.id].graph.device + \"\\\")   |> filter(fn: (r) => r[\\\"_field\\\"] == \\\"\" + msg.payload.content + \"\\\")\";\n                msg.payload = { \"step\": 4 };\n                msg.graph = sessiondata[msg.originalMessage.from.id].graph;\n                // Last step, delete the session\n                delete sessiondata[msg.originalMessage.from.id].graph;\n                delete sessiondata[msg.originalMessage.from.id].context;\n                flow.set(\"sessiondata\", sessiondata);\n                return [msg, null, null];\n\n            }\n        }\n    } else {\n        return [null,msg,null];\n    }\n} else {\n    // pass the message to the next node\n    return [null,null,msg];\n}\n\n\n",
+        "outputs": "3",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 2800,
+        "wires": [
+            [
+                "0e42ce67ee1625e1"
+            ],
+            [
+                "3cf389de146de164"
+            ],
+            [
+                "b94342b5128f4d65"
+            ]
+        ],
+        "outputLabels": [
+            "User has access",
+            "Insufficient access",
+            "Handover to next node"
+        ]
+    },
+    {
+        "id": "a252c52bd0242411",
+        "type": "function",
+        "z": "661be9dfd2de4740",
+        "name": "Create response",
+        "func": "\nlet keyboard = {\n    keyboard: [],\n    'resize_keyboard': true,\n    'one_time_keyboard': true\n}\n\nfor (let i = 0; i < msg.payload.length; i++) {\n    let newarray = []\n    newarray.push(msg.payload[i]._value);\n    keyboard.keyboard.push(newarray);\n}\n\nlet opts = {\n    reply_to_message_id: msg.originalMessage.messageId,\n    reply_markup: JSON.stringify(keyboard)\n};\n\n\nmsg.payload = { \"chatId\": msg.originalMessage.from.id, \"type\": \"message\", content: \"Please select a device:\" };\n\nmsg.payload.options = opts;\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 2760,
+        "wires": [
+            [
+                "26e833ca88a010b1"
+            ]
+        ]
+    },
+    {
+        "id": "0e42ce67ee1625e1",
+        "type": "switch",
+        "z": "661be9dfd2de4740",
+        "name": "Step",
+        "property": "payload.step",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "2",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "3",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "4",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 4,
+        "x": 550,
+        "y": 2780,
+        "wires": [
+            [
+                "c3f78134cb2a1162"
+            ],
+            [
+                "546b17082c8028ef"
+            ],
+            [
+                "583f7d270c344703"
+            ],
+            [
+                "bd2fcddb3e042bdb"
+            ]
+        ]
+    },
+    {
+        "id": "c3f78134cb2a1162",
+        "type": "influxdb in",
+        "z": "661be9dfd2de4740",
+        "influxdb": "2dce016f48a38240",
+        "name": "Device list",
+        "query": "from(bucket: \"nodered\")\n  |> range(start: -1y)\n  |> filter(fn: (r) => r._measurement == \"sensors\")\n  |> keep(columns: [\"device\"])\n  |> distinct(column: \"device\")\n  |> keep(columns: [\"_value\"])",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "nygmatech",
+        "x": 730,
+        "y": 2760,
+        "wires": [
+            [
+                "a252c52bd0242411"
+            ]
+        ]
+    },
+    {
+        "id": "947cd078fa4c7315",
+        "type": "function",
+        "z": "661be9dfd2de4740",
+        "name": "Create response",
+        "func": "\nlet keyboard = {\n    keyboard: [],\n    'resize_keyboard': true,\n    'one_time_keyboard': true\n}\n\nfor (let i = 0; i < msg.payload.length; i++) {\n    let newarray = []\n    newarray.push(msg.payload[i]._value);\n    keyboard.keyboard.push(newarray);\n}\n\nlet opts = {\n    reply_to_message_id: msg.originalMessage.messageId,\n    reply_markup: JSON.stringify(keyboard)\n};\n\n\nmsg.payload = { \"chatId\": msg.originalMessage.from.id, \"type\": \"message\", content: \"Please select a field:\" };\n\nmsg.payload.options = opts;\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 2800,
+        "wires": [
+            [
+                "a5d4e7c345cb44e6"
+            ]
+        ]
+    },
+    {
+        "id": "546b17082c8028ef",
+        "type": "influxdb in",
+        "z": "661be9dfd2de4740",
+        "influxdb": "2dce016f48a38240",
+        "name": "Field list",
+        "query": "",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "nygmatech",
+        "x": 720,
+        "y": 2800,
+        "wires": [
+            [
+                "947cd078fa4c7315",
+                "acc7893c01e3e8fb"
+            ]
+        ]
+    },
+    {
+        "id": "583f7d270c344703",
+        "type": "function",
+        "z": "661be9dfd2de4740",
+        "name": "Create response",
+        "func": "// Send the time options back\nvar opts = {\n    reply_to_message_id: msg.originalMessage.messageId,\n    reply_markup: JSON.stringify({\n        keyboard: [\n            ['today'],\n            ['yesterday'],\n            ['last 5 days'],\n            ['last hour'],\n            ['last 6 hours']],\n        'resize_keyboard': true,\n        'one_time_keyboard': true\n    })\n};\n\n\nmsg.payload = { \"chatId\": msg.originalMessage.from.id, \"type\": \"message\", content: \"Please select a device:\" };\n\nmsg.payload.options = opts;\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 2840,
+        "wires": [
+            [
+                "d8f201d6ba44acdc"
+            ]
+        ]
+    },
+    {
+        "id": "bd2fcddb3e042bdb",
+        "type": "influxdb in",
+        "z": "661be9dfd2de4740",
+        "influxdb": "2dce016f48a38240",
+        "name": "Graph data",
+        "query": "",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "nygmatech",
+        "x": 730,
+        "y": 2840,
+        "wires": [
+            [
+                "acc7893c01e3e8fb",
+                "305208111941492f"
+            ]
+        ]
+    },
+    {
+        "id": "305208111941492f",
+        "type": "function",
+        "z": "661be9dfd2de4740",
+        "name": "Line Chart",
+        "func": "function getGetOrdinal(n) {\n    var s=[\"th\",\"st\",\"nd\",\"rd\"],\n    v=n%100;\n    return n+(s[(v-20)%10]||s[v]||s[0]);\n }\n\nvar dL = [\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"];\nvar dS = [\"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\"];\nvar mL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];\nvar mS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];\n\nmsg.save = msg.payload;\nlet now = new Date();\n\n// Create the chart object\nlet m = {\n    type: 'line',\n    options: {\n        title: {\n            display:true,\n            text:msg.graph.device +\"/\"+msg.graph.field+\" in the last 24hrs\"\n        },\n        legend: {\n            display:false\n        },\n        chartArea: {\n            backgroundColor: 'white'\n        },\n        plugins: {\n            datalabels: {\n                display:false,\n                backgroundColor:'whitesmoke',\n                borderRadius:1,\n                padding:1,\n                align: 'right',\n                anchor: function(context) {\n                    //node.send({debug:{dataindex:context.dataIndex}});\n                    if (context.dataIndex == context.dataset.data.length - 1) {\n                        return 'center';\n                    } else {\n                        return 'end';\n                    }\n                },\n                offset:8,\n                formatter: function(value, context) {\n                    if ((context.dataIndex>0)&&(context.dataIndex<context.dataset.data.length - 1)) {\n                    // check local maximum\n                        if ((context.dataset.data[context.dataIndex]>context.dataset.data[context.dataIndex+1])&&(context.dataset.data[context.dataIndex]>context.dataset.data[context.dataIndex-1])) {\n                            return value.toLocaleString();\n                        } else {\n                           return \"\";  \n                        }\n                    } else {\n                        return \"\";\n                    }\n                }\n            }\n        }\n    },\n    data: {\n        labels:[],\n        datasets: [\n            {\n                label:\"data\",\n                fill:false,\n                pointRadius: 0,\n                data:[]\n            }\n        ]\n    }\n}\n\n\n\nfor (var i=0;i<msg.payload.length;i++) {\n    var d = new Date(msg.payload[i]._time);\n    let hh = d.getHours() < 10 ? \"0\" + d.getHours() : d.getHours();\n    let mmm  = d.getMinutes() < 10 ? \"0\" + d.getMinutes() : d.getMinutes();    \n    \n    m.data.datasets[0].data.push(msg.payload[i]._value);\n    m.data.labels.push(hh+\":\"+mmm);\n}\n\nmsg.payload = m;\n\nreturn msg;\n\n\n\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 950,
+        "y": 2880,
+        "wires": [
+            [
+                "ef1c2347373e0feb"
+            ]
+        ]
+    },
+    {
+        "id": "ef1c2347373e0feb",
+        "type": "chart-image",
+        "z": "661be9dfd2de4740",
+        "name": "",
+        "width": 500,
+        "height": "500",
+        "x": 1170,
+        "y": 2880,
+        "wires": [
+            [
+                "41908db04314e5b4"
+            ]
+        ]
+    },
+    {
+        "id": "41908db04314e5b4",
+        "type": "file",
+        "z": "661be9dfd2de4740",
+        "name": "Image dump",
+        "filename": "/home/nygma/charts/telegramgraph.png",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 1350,
+        "y": 2880,
+        "wires": [
+            [
+                "7d85325f7f3edba0"
+            ]
+        ]
+    },
+    {
+        "id": "7d85325f7f3edba0",
+        "type": "function",
+        "z": "661be9dfd2de4740",
+        "name": "Telegram message",
+        "func": "msg.payload = {};\nmsg.payload.chatId = msg.originalMessage.from.id;\nmsg.payload.type = \"photo\";\nmsg.payload.content = \"/home/nygma/charts/telegramgraph.png\";\nmsg.payload.caption = \"Generated chart\";\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1550,
+        "y": 2880,
+        "wires": [
+            [
+                "ff778937ee444b11"
+            ]
+        ]
+    },
+    {
+        "id": "acc7893c01e3e8fb",
+        "type": "debug",
+        "z": "661be9dfd2de4740",
+        "name": "",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1350,
+        "y": 2760,
+        "wires": []
+    },
+    {
+        "id": "26e833ca88a010b1",
+        "type": "link out",
+        "z": "661be9dfd2de4740",
+        "name": "",
+        "mode": "link",
+        "links": [
+            "82332965f25e893c"
+        ],
+        "x": 1115,
+        "y": 2760,
+        "wires": []
+    },
+    {
+        "id": "a5d4e7c345cb44e6",
+        "type": "link out",
+        "z": "661be9dfd2de4740",
+        "name": "",
+        "mode": "link",
+        "links": [
+            "82332965f25e893c"
+        ],
+        "x": 1115,
+        "y": 2800,
+        "wires": []
+    },
+    {
+        "id": "d8f201d6ba44acdc",
+        "type": "link out",
+        "z": "661be9dfd2de4740",
+        "name": "",
+        "mode": "link",
+        "links": [
+            "82332965f25e893c"
+        ],
+        "x": 1115,
+        "y": 2840,
+        "wires": []
+    },
+    {
+        "id": "ff778937ee444b11",
+        "type": "link out",
+        "z": "661be9dfd2de4740",
+        "name": "",
+        "mode": "link",
+        "links": [
+            "82332965f25e893c"
+        ],
+        "x": 1675,
+        "y": 2920,
+        "wires": []
+    },
+    {
+        "id": "2dce016f48a38240",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": "8086",
+        "protocol": "http",
+        "database": "database",
+        "name": "InfluxDB",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://localhost:8086",
+        "rejectUnauthorized": false
+    }
+]
+````
