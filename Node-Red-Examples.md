@@ -729,6 +729,9 @@ I build a simple "conversation engine" in Telegram which asks you a couple of qu
 [![On-Demand graphs in Telegram](https://img.youtube.com/vi/exaMw7SDUkw/0.jpg)](https://www.youtube.com/watch?v=exaMw7SDUkw)
 
 This is the main flow as explained in the video above. Also please scroll up two sections above where I posted the changes to the "Language Processing" node to include the changes about the session handling.
+
+And now I made a second video because I added a CSV output besides the graph as well:
+[![On-Demand graphs now comes with a CSV output as well](https://img.youtube.com/vi/vnTFZBP7QEs/0.jpg)](https://www.youtube.com/watch?v=vnTFZBP7QEs)
 ````
 [
     {
@@ -849,6 +852,35 @@ This is the main flow as explained in the video above. Also please scroll up two
         ]
     },
     {
+        "id": "4903da082024747a",
+        "type": "inject",
+        "z": "661be9dfd2de4740",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 540,
+        "y": 2840,
+        "wires": [
+            [
+                "c3f78134cb2a1162"
+            ]
+        ]
+    },
+    {
         "id": "947cd078fa4c7315",
         "type": "function",
         "z": "661be9dfd2de4740",
@@ -922,7 +954,8 @@ This is the main flow as explained in the video above. Also please scroll up two
         "wires": [
             [
                 "acc7893c01e3e8fb",
-                "305208111941492f"
+                "305208111941492f",
+                "5a1cddb272823639"
             ]
         ]
     },
@@ -1066,6 +1099,63 @@ This is the main flow as explained in the video above. Also please scroll up two
         "x": 1675,
         "y": 2920,
         "wires": []
+    },
+    {
+        "id": "5a1cddb272823639",
+        "type": "function",
+        "z": "661be9dfd2de4740",
+        "name": "CSV Prep",
+        "func": "function TimestampToDateTime(ts) {\n    let yyyy = ts.getFullYear();\n    let mm = ts.getMonth() < 9 ? \"0\" + (ts.getMonth() + 1) : (ts.getMonth() + 1); // getMonth() is zero-based\n    let dd = ts.getDate() < 10 ? \"0\" + ts.getDate() : ts.getDate();\n    let hh = ts.getHours() < 10 ? \"0\" + ts.getHours() : ts.getHours();\n    let mmm = ts.getMinutes() < 10 ? \"0\" + ts.getMinutes() : ts.getMinutes();\n    let ss = ts.getSeconds() < 10 ? \"0\" + ts.getSeconds() : ts.getSeconds();\n\n    return dd + \".\" + mm + \".\" + yyyy + \" \" + hh + \":\" + mmm + \":\" + ss;\n }\n\n\nlet records = \"timestamp,date,\"+msg.graph.device+\"_\"+msg.graph.field+\"\\n\";\n\nfor (var i=0;i<msg.payload.length;i++) {\n    let timestamp = new Date(msg.payload[i]._time);\n    let formatteddate = TimestampToDateTime(timestamp);\n    let value = msg.payload[i]._value;\n    records += \"\"+timestamp.getTime()+\",\"+formatteddate+\",\"+value+\"\\n\";\n}\n\nmsg.payload = records;\n\nreturn msg;\n\n\n\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 2920,
+        "wires": [
+            [
+                "1287ca6a48d6faf0"
+            ]
+        ]
+    },
+    {
+        "id": "1287ca6a48d6faf0",
+        "type": "file",
+        "z": "661be9dfd2de4740",
+        "name": "CSV dump",
+        "filename": "/home/nygma/charts/telegramgraph.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 1190,
+        "y": 2920,
+        "wires": [
+            [
+                "0b3acfb4aab83e25"
+            ]
+        ]
+    },
+    {
+        "id": "0b3acfb4aab83e25",
+        "type": "function",
+        "z": "661be9dfd2de4740",
+        "name": "Telegram message",
+        "func": "msg.payload = {};\nmsg.payload.chatId = msg.originalMessage.from.id;\nmsg.payload.type = \"document\";\nmsg.payload.content = \"/home/nygma/charts/telegramgraph.csv\";\nmsg.payload.caption = \"CSV output\";\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1450,
+        "y": 2920,
+        "wires": [
+            [
+                "ff778937ee444b11"
+            ]
+        ]
     },
     {
         "id": "2dce016f48a38240",
