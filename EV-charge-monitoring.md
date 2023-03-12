@@ -21,13 +21,17 @@ This is not related to Node-Red, but in case you are interested in the physical 
 # Step 3: Starting the Node-Red flow
 This is a longer format video where I recorded the process when the entire logic started.
 
-[![Charging station build](https://img.youtube.com/vi/kln209qAPO8/0.jpg)](https://www.youtube.com/watch?v=kln209qAPO8)
+[![Starting the Node-Red flow](https://img.youtube.com/vi/kln209qAPO8/0.jpg)](https://www.youtube.com/watch?v=kln209qAPO8)
 
 # Step 4: Flow refinements
 Fixing earlier mistakes and refining the flow.
 
-[![Charging station build](https://img.youtube.com/vi/KN2z17Hv1g8/0.jpg)](https://www.youtube.com/watch?v=KN2z17Hv1g8)
+[![Flow refinements](https://img.youtube.com/vi/KN2z17Hv1g8/0.jpg)](https://www.youtube.com/watch?v=KN2z17Hv1g8)
 
+# Step 5: Daily statistics
+Adding daily statistics, so I can see how long the car was charging daily, and the electricity consumption for that day.
+
+[![Daily statistics](https://img.youtube.com/vi/Mw9GClFQQwQ/0.jpg)](https://www.youtube.com/watch?v=Mw9GClFQQwQ)
 
 # The Node-Red flow
 And there is the published flow as explained in the videos above:
