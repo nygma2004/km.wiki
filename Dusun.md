@@ -19,7 +19,7 @@ Also change the default password for user `admin` with:
 ```
 passwd admin
 ```
-Reboot the device with `reboot` and log in with `admin` with the new password.
+Reboot the device with `reboot` and log in with `admin` with the new password. We will do the rest of the steps with user `admin`.
 
 Update Linux to make sure we are up to date:
 ```
@@ -45,6 +45,75 @@ Follow this article to change the local timezone of the machine: [https://linuxi
 I have documented this process already for my main server install: [https://github.com/nygma2004/km/wiki/Node-Red-Server#mqtt](https://github.com/nygma2004/km/wiki/Node-Red-Server#mqtt).
 
 Perform the steps as they are, there should be the same as for my main server. Once everything is running, I test the connection with [MQTT Explorer](https://mqtt-explorer.com/).
+
+## Zigbee2MQTT Install
+
+Here, we are going loosely follow the instructions I already prepared for my main server: [https://github.com/nygma2004/km/wiki/Node-Red-Server#zigbee2mqtt](https://github.com/nygma2004/km/wiki/Node-Red-Server#zigbee2mqtt). Please open the page in the link and this page and check in parallel.
+
+### Determining and Setting Up the Zigbee Coordinator
+
+First, read the instructions around determining the ID of the serial device. Here we will obviously use the coordinator built into the IoT Gateway, and for me the ID of this device is `usb-1a86_USB_Serial-if00-port0`. I assume since you get the same hardware it will be the same, but if not, please update the rest of my examples with your ID.
+
+Before we continue, please check if your user has access to the serial device:
+```
+test -w /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 && echo success || echo failure
+```
+If the response is `success` you can skip to the next part, if it is `failure` please read along.
+
+Give admin access to the serial device:
+```
+sudo chown admin /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0
+```
+Also give access the user to communication ports:
+```
+sudo usermod -a -G uucp $USER
+sudo usermod -a -G tty $USER
+sudo usermod -a -G dialout $USER
+```
+Test the access to the serial device again, and this time the response should be `success`.
+
+### Disable Home Assistant
+
+This step is optional, but since I was not planning on using Home Assistant, it was just using system resources and slowing the boot process down. I followed this guide: [https://gist.github.com/narfel/035944cbf8475b29621a7a5dff00d97f](https://gist.github.com/narfel/035944cbf8475b29621a7a5dff00d97f), and did step 1 and step 2. This just disables the Home Assistant service from starting when the gateway starts. It can be re-enabled again in the future if required.
+
+### Installing Zigbee2MQTT
+
+Please follow my other page, and within that the "Installing" section of this page: [https://www.zigbee2mqtt.io/guide/installation/01_linux.html#installing](https://www.zigbee2mqtt.io/guide/installation/01_linux.html#installing)
+
+Once that is done, configure Zigbee2MQTT's configuration file:
+```
+nano /opt/zigbee2mqtt/data/configuration.yaml
+```
+I configured my file as below:
+```
+homeassistant: false
+permit_join: false
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://localhost
+  user: YOUR_USERID
+  password: YOUR_PASSWORD
+serial:
+  port: /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0
+  adapter: ezsp
+frontend:
+  port: 8085
+advanced:
+  homeassistant_legacy_entity_attributes: false
+  legacy_api: false
+  legacy_availability_payload: false
+device_options:
+  legacy: false
+```
+Obviously update the userid, password and the serial ID if required.
+
+And now go back to the Zigbee2MQTT installation guide (link above), and complete the "Starting Zigbee2MQTT", and "(Optional) Running as a daemon with systemctl" sections.
+
+At this point Zigbee2MQTT should be running and when you log into the MQTT server with MQTT Explorer, your should see a `zigbee2mqtt` topic:
+![image](https://github.com/nygma2004/km/assets/16757620/207a5657-0ef9-4ea6-b6c3-4578a8bb54c7)
+
+With this, the configuration is complete. Have fund using your new Zigbee2MQTT Gateway!
+
 
 
 
