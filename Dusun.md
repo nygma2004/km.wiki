@@ -7,6 +7,9 @@ This document details how I installed a Mosquitto MQTT Broker and Zigbee2MQTT on
 I am using this device to be a standalone, self-contained Zigbee2MQTT gateway to integrate Zigbee device to a TapHome home automation system over MQTT.
 My exact model is a DSGW-210-F18-HA. HA means that it has Home Assistant preinstalled, which I am not going to use in my project.
 
+Also watch my video on this setup if you want to follow along:
+[![Zigbee2MQTT setup on DSGW-210](https://img.youtube.com/vi/nDsBQthDeeA/0.jpg)](https://www.youtube.com/watch?v=nDsBQthDeeA)
+
 ## Access and Other Housekeeping
 
 The default password for user `root` is `root` on this device. There is also an `admin` user installed, I will be using the `admin` user to install Mosquitto and Zigbee2MQTT.
