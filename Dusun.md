@@ -11,6 +11,8 @@ Also watch my video on this setup if you want to follow along:
 
 [![Zigbee2MQTT setup on DSGW-210](https://img.youtube.com/vi/nDsBQthDeeA/0.jpg)](https://www.youtube.com/watch?v=nDsBQthDeeA)
 
+For this setup, I recieved support from the Dusun Online Community, especially on the Zigbee adapter configuration for Zigbee2MQTT. You can find my comments in this post: [https://community.dusuniot.com/t/i-cant-use-zigbee2mqtt/177](https://community.dusuniot.com/t/i-cant-use-zigbee2mqtt/177). Do not hesitate to contact them if you face problems with their products.
+
 ## Access and Other Housekeeping
 
 The default password for user `root` is `root` on this device. There is also an `admin` user installed, I will be using the `admin` user to install Mosquitto and Zigbee2MQTT.
