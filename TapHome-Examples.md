@@ -29,9 +29,23 @@ This is all, now your device should work. If you have another smart device in th
 
 In order to access Zigbee devices locally, I created a Zigbee2MQTT server that handles the Zigbee traffic and also runs a MQTT Broker to serve this information to TapHome. TapHome connects to this server using the packet parser communication.
 
+I have an entire video on this setup:
+
+[![Zigbee2MQTT Gateway Setup](https://img.youtube.com/vi/nDsBQthDeeA/0.jpg)](https://www.youtube.com/watch?v=nDsBQthDeeA)
+
 Setting up the integration
-- In the TapHome application select `Settings`/`Hardware` and click on `Add new interface`. Select `Packet Parser`.
-- Next click on `Add Module`. My examples should be added to the built in Library under Zigbee2MQTT, but if not, you find the files here: 
+- Before you create the setup in TapHome, start adding your Zigbee devices to the Zigbee2MQTT network and also rename them. You can verify if it is all working in MQTT Explorer. You can check my video below for details.
+- In the TapHome application select `Settings`/`Hardware` and click on `Add new interface`. Select `Packet Parser`. If you prefer you can rename this to Zigbee2MQTT by clickin on the 3 dots (top right) and select `Rename`.
+- Next click on `Add Module`. My examples should be added to the built in Library under Zigbee2MQTT, but if not, you find the files [here](https://github.com/nygma2004/km/blob/main/Zigbee2MQTT.zip).
+- Once added, click on the new module just got added and make the following changes:
+  - Click on the three dots and `Rename` and rename the module to a more meaningful name, like "Kitchen motion sensor".
+  - Update the `MQTT Broker IP Address` and the `Root topic`.
+  - Click on the `Service Settings` button, update `Name`, `Zone`, `Category` and also `User` and `Password` which is the user and password for the MQTT Broker.
+  - Rename the devices as well accordingly.
+
+This should complete the integration and the new device is available in TapHome. Repeat the steps for each Zigbee device you have.
+
+[![Zigbee2MQTT Integration](https://img.youtube.com/vi/Ze_dYjN4hQo/0.jpg)](https://www.youtube.com/watch?v=Ze_dYjN4hQo)
 
 
 
