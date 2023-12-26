@@ -23,6 +23,16 @@ Click on each of them, Click `Service Settings` on the next page and edit the Na
 
 This is all, now your device should work. If you have another smart device in the SmartThings networks you want to integrate, start the process again and import the same template again. The Token would be the same, but the Device ID would obviously different.
 
+[![Integrate SmartThings in TapHome: learning about the packet parser integration](https://img.youtube.com/vi/a-oj0zTJxcE/0.jpg)](https://www.youtube.com/watch?v=a-oj0zTJxcE)
+
+# Zigbee2MQTT Integration
+
+In order to access Zigbee devices locally, I created a Zigbee2MQTT server that handles the Zigbee traffic and also runs a MQTT Broker to serve this information to TapHome. TapHome connects to this server using the packet parser communication.
+
+Setting up the integration
+- In the TapHome application select `Settings`/`Hardware` and click on `Add new interface`. Select `Packet Parser`.
+- Next click on `Add Module`. My examples should be added to the built in Library under Zigbee2MQTT, but if not, you find the files here: 
+
 
 
 
