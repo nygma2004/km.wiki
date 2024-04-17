@@ -1,3 +1,7 @@
+# Youtube playlist
+
+Maybe not all of my projects end up being documented here, but you can always see my TapHome related videos here: https://www.youtube.com/playlist?list=PLk9erb9HGsPhJlSvm_UjzvUL-I5gnqaYE
+
 # Integrating SmartThings Switch or Plug with Power Metering
 
 This process assumes you have a SmartThings account and device(s) are registered in the SmartThings network. To create this integration I used a BlitzWolf BW-SHP15 zigbee plug with power metering, but any Zigbee/Matter/Z-Wave from other manufacturer should work.
