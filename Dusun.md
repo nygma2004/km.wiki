@@ -120,7 +120,20 @@ At this point Zigbee2MQTT should be running and when you log into the MQTT serve
 
 With this, the configuration is complete. Have fund using your new Zigbee2MQTT Gateway!
 
+### Issues with a different firmware
 
+I have purchased a second Dusun gateway which has a different firmware installed on it. It had a firmware with a pre-installed Zigbee software which was blocking the Zigbee2MQTT to access the coordinator. Execute these commands with `sudo` to kill these apps before starting Zigbee2MQTT.
+````
+killall reapp.sh
+
+/etc/init.d/S99bul stop
+mv /etc/init.d/S99bul /etc/init.d/bul
+mv /usr/bin/bul /usr/bin/bul-b
+
+/etc/init.d/S99zigbee stop
+mv /etc/init.d/S99zigbee /etc/init.d/zigbee
+mv /usr/bin/AmberGwZ3 /usr/bin/AmberGwZ3-b
+````
 
 
 
