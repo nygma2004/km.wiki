@@ -4,6 +4,61 @@ I specifically got the R1035 model which has the highest memory 8GB CM4 compute 
 This setup will do the following:
 - Setup NVMe to be the primary boot device
 - Install Raspbian OS on the NVMe
+- Install reComputer specific drivers
 - Install Node-Red
 - Install Influxdb 2.x
 - Install Grafana
+
+## General
+
+FYI, if you turn on the reComputer, it will boot into Raspbian which is pre-installed on the eMMC storage on the CM4 module. The default user and password for this Linux installation is `recomputer` / `12345678`, in case you want to use SSH. This should be fine for testing.
+
+## NVMe Setup
+
+Use [this post](https://wiki.seeedstudio.com/recomputer_r1000_flash_OS/#boot-from-emmc-and-update-eeprom), and execute the steps described. Also perform the steps of [this section](https://wiki.seeedstudio.com/recomputer_r1000_flash_OS/#boot-from-emmc-and-update-eeprom)
+
+## Install Raspbian OS on the NVMe
+
+The same document (as used above) has a section how to install the system on NVMe, but it was not working for me. I was recommended to do the installation using an external USB NVMe enclosure.
+- Get an external USB NVMe enclosure, and install the drive.
+- Connect it to the computer.
+- Download the [Raspberry PI Imager](https://www.raspberrypi.com/software/), install and launch it.
+- Select "Raspberry PI 4" for device, "Raspberry PI OS (64-bit)" for operating system, and the NVMe driver as storage. 
+- Press `Ctrl + Shift + X` for advanced options where you can enable SSH, set the userid and password, etc.
+Check [this article](https://wiki.seeedstudio.com/recomputer_r1000_flash_OS/#steps-for-flashing-raspbian-os) for more details.
+
+Use the documentation provided to install the NVMe drive into the reComputer.
+
+Turn on the reComputer and execute the following command:
+```
+df /boot
+```
+This should show the boot device, and it should be somethink like `/dev/nvme0n1p2`. That confirms that the system booted from the NVMe storage.
+
+## Install reComputer specific drivers
+
+Execute the steps detailed in [this article](https://wiki.seeedstudio.com/recomputer_r1000_flash_OS/#install-recomputer-r1000-drivers-after-flashing-new-raspbian-os). No need to do any of the of the 32-bit section, or the V1.0 section, and the model I got was already a V1.1 variant.
+
+## Install Node-Red
+
+For the Node-Red install, I just executed the Node-Red install/upgrade script which is [in this article](https://github.com/nygma2004/km/wiki/Node-Red-Server#node-red-install). That also installed the latest version of Node.js.
+Since this is a new install, the script also executed the node-red-init which is going to ask for a few questions. I left everything on default, specified the flow password and that was it.
+
+## Install InfluxDB
+
+As explained in the video, the newest version of InfluxDB 3.0 does not support the Flux query language any more, and I wanted to stay with it for this project. Therefore I installed the "older" InfluxDB 2.5 on this machine.
+
+Follow [this article](https://docs.influxdata.com/influxdb/v2/install/?t=Linux) for the details.
+Here, I have gone for Linux installation, "Install InfluxDB as a service with systemd". I did not do any of the configuration options step, just the installation.
+
+During the installation, I got some errors about GPG error. Use [this post](https://community.influxdata.com/t/debian-official-repository-for-influxdb2/23738/9) to delete some of the files, wget the new keys and install again using this:
+```
+sudo apt-get update && sudo apt-get install influxdb2
+```
+That should complete the installation without any issues the second time.
+
+
+
+
+
+
