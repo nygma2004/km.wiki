@@ -65,7 +65,8 @@ This page should take you to the initial setup of InfluxDB (e.g. specifying the 
 
 ## Install Grafana
 
-For this, I used my [older document](https://github.com/nygma2004/km/wiki/InfluxDB-and-Grafana#grafana) to setup Grafana, and also [this section](https://github.com/nygma2004/km/wiki/InfluxDB-and-Grafana#grafana) to set up a Flux connection between Grafana and InfluxDB.
+For this, I used my [older document](https://github.com/nygma2004/km/wiki/InfluxDB-and-Grafana#grafana) to setup Grafana. In my earlier document I said install Grafana Enterprise, but the self-hosted version is the OSS version. Therefore from the installation steps, step 4 (beta release) and step 7 (Enterprise version) is not applicable, skip those steps.
+After that also go through [this section](https://github.com/nygma2004/km/wiki/InfluxDB-and-Grafana#grafana) to set up a Flux connection between Grafana and InfluxDB.
 The difference this time, that I created a new API token for Grafana which only has read access to all buckets and used that token instead of the admin token.
 
 
