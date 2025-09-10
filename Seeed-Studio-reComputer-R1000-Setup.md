@@ -57,7 +57,16 @@ sudo apt-get update && sudo apt-get install influxdb2
 ```
 That should complete the installation without any issues the second time.
 
+Last time when I installed InfluxDB I had to install the UI (CLI) separately. But did not do this any more this time.
 
+If all good, you should be able to access the UI on: http://localhost:8086/ (of course change it to the IP of the reComputer).
+
+This page should take you to the initial setup of InfluxDB (e.g. specifying the admin user and password) and also it will show you the admin token which you should note down in a safe place!!!
+
+## Install Grafana
+
+For this, I used my [older document](https://github.com/nygma2004/km/wiki/InfluxDB-and-Grafana#grafana) to setup Grafana, and also [this section](https://github.com/nygma2004/km/wiki/InfluxDB-and-Grafana#grafana) to set up a Flux connection between Grafana and InfluxDB.
+The difference this time, that I created a new API token for Grafana which only has read access to all buckets and used that token instead of the admin token.
 
 
 
