@@ -8,7 +8,7 @@ This page contains the links and examples shown in my "How Lora works with Shell
 
 The second episodes details the setup of the Shelly Lora Add-on module and discusses the Loda radio configuration basics.
 
-[![Video](https://img.youtube.com/vi/9-EN1_-cM40/0.jpg)](https://www.youtube.com/watch?v=9-EN1_-cM40)
+VIDEO COMING SOON
 
 [Airtime Calculator](https://avbentem.github.io/airtime-calculator/ttn/eu868/5,12)
 
@@ -22,7 +22,7 @@ And the receiver script example: [lora_receive_msg](https://github.com/nygma2004
 
 This example uses a virtual component (virtual button) defined on the sender Shelly, and it triggers the remote Shelly over Lora to turn on a relay. This can be used to operate open a car gate/garage from the phone.
 
-[![Video](https://img.youtube.com/vi/9-EN1_-cM40/0.jpg)](https://www.youtube.com/watch?v=9-EN1_-cM40)
+VIDEO COMING SOON
 
 Setup steps in summary:
 - Create a virtual component (button type)
