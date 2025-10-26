@@ -29,5 +29,30 @@ Setup steps in summary:
 - Create a virtual group and add the component to the group.
 - Expose the virtual group as a device, so it is easier to access it in the Shelly app
 - Add the sender script to the sender device: [lora_virtual_button_sender](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_virtual_button_sender.js)
-- Add the receiver script to the remove device: [lora_virtual_button_receiver](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_virtual_button_receiver.js)
+- Add the receiver script to the remote device: [lora_virtual_button_receiver](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_virtual_button_receiver.js)
 
+## 04: Virtual switch: turning remote lights on and off
+
+In this example we create a remote output which is operated by a virtual switch. For example a garden light which is operated by Lora outside the wifi range.
+
+[![Video](https://img.youtube.com/vi/O9qdZdPiKVg/0.jpg)](https://www.youtube.com/watch?v=O9qdZdPiKVg)
+
+Setup steps in summary:
+- Create a virtual component (boolean type)
+- Create a virtual group and add the component to the group.
+- Add the sender script to the sender device: [lora_virtual_switch_sender](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_virtual_switch_sender.js)
+- Add the receiver script to the remote device: [lora_virtual_switch_receiver](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_virtual_switch_receiver.js)
+
+## 05: Doorbell: sending data back from the remote device
+
+In this example we set up the two devices so both can send and receive data. In the earlier examples we only sent data from the wifi (gateway) to the remote device, but this time information is also sent back. We use one of the input on the remote Shelly, and the button press is sent back via Lora.
+
+[![Video](https://img.youtube.com/vi/RVdsGFVWIzA/0.jpg)](https://www.youtube.com/watch?v=RVdsGFVWIzA)
+
+Setup steps in summary:
+- Create a virtual component (button type)
+- Create a virtual group and add the component to the group.
+- Create and action/scene for the new virtual component that will handle the received button press event.
+- Set up the input as detached (since we used the output for a different scenario is video #04)
+- Add the script to the gateway device: [lora_doorbell_gateway](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_doorbell_gateway.js)
+- Add the script to the remote device: [lora_doorbell_remote](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_doorbell_remote.js)
