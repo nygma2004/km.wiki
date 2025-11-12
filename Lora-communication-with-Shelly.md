@@ -83,4 +83,4 @@ Setup steps in summary:
 - Create a virtual components (two number type, and one boolean type)
 - Create a virtual group and add the component to the group.
 - Add the script to the gateway device: [lora_range_test_base_station](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_range_test_base_station.js)
-- Add the script to the remote device: lora_range_test_remote](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_range_test_remote.js)
+- Add the script to the remote device: [lora_range_test_remote](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_range_test_remote.js)
