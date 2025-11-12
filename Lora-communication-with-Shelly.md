@@ -4,6 +4,9 @@ This page contains the links and examples shown in my "How Lora works with Shell
 
 [![Video](https://img.youtube.com/vi/ClO5F41lt2w/0.jpg)](https://www.youtube.com/watch?v=ClO5F41lt2w)
 
+As mentioned in video #06 you can use the [event_handler](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/event_handler.js)
+and [status_handler](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/status_handler.js) to test what event and/or status messages are sent by devices/components.
+
 ## 02: Setup
 
 The second episodes details the setup of the Shelly Lora Add-on module and discusses the Loda radio configuration basics.
@@ -56,3 +59,28 @@ Setup steps in summary:
 - Set up the input as detached (since we used the output for a different scenario is video #04)
 - Add the script to the gateway device: [lora_doorbell_gateway](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_doorbell_gateway.js)
 - Add the script to the remote device: [lora_doorbell_remote](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_doorbell_remote.js)
+
+## 06: Send sensor data from BLU device
+
+In this example we connect a BLU temperature and humidiy sensor and send it's values over to the gateway via Lora. This example shows you how you could do the same with other BLU devices or metrics from the remote device itself.
+
+[![Video](https://img.youtube.com/vi/V4T-Yx4ptLw/0.jpg)](https://www.youtube.com/watch?v=V4T-Yx4ptLw)
+
+Setup steps in summary:
+- Add the BLU device to the remote device
+- Create a virtual components (number type)
+- Create a virtual group and add the component to the group.
+- Add the script to the gateway device: [lora_btht_gateway](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_btht_gateway.js)
+- Add the script to the remote device: [lora_btht_remote](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_btht_remote.js)
+
+## 07: Range test
+
+If you want to conduct the same range test, here are the scripts I used.
+
+[![Video](https://img.youtube.com/vi/vXVFa2LjIMA/0.jpg)](https://www.youtube.com/watch?v=vXVFa2LjIMA)
+
+Setup steps in summary:
+- Create a virtual components (two number type, and one boolean type)
+- Create a virtual group and add the component to the group.
+- Add the script to the gateway device: [lora_range_test_base_station](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_range_test_base_station.js)
+- Add the script to the remote device: lora_range_test_remote](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_range_test_remote.js)
