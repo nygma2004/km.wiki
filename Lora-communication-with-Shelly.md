@@ -84,3 +84,14 @@ Setup steps in summary:
 - Create a virtual group and add the component to the group.
 - Add the script to the gateway device: [lora_range_test_base_station](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_range_test_base_station.js)
 - Add the script to the remote device: [lora_range_test_remote](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_range_test_remote.js)
+
+## 08: One-to-one mapping for Zigbee/Matter use
+
+In this example I map an output of the gateway device to the output of the remote device, so the changes on the gateway is applied to the remote and vice versa. This would be especially useful if the gateway will be operated via Zigbee or Matter
+
+[![Video](https://img.youtube.com/vi/TMRBKfGzhiQ/0.jpg)](https://www.youtube.com/watch?v=TMRBKfGzhiQ)
+
+Setup steps in summary:
+- Add the script to the gateway and remote Shelly
+- Add the script to the gateway device: [lora_zigbee_gateway](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_zigbee_gateway.js)
+- Add the script to the remote device: [lora_zigbee_remote](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_zigbee_remote.js)
