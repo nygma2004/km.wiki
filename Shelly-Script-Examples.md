@@ -187,14 +187,14 @@ This example sets the state of a number:200 virtual switch to myvalue.
   Shelly.call("Number.Set",{ id:200, value:resp.myvalue },null,null);
 ```
 
-## Catch the event when the input button is pushed.
+## Catch the event when the input button is pushed
 
 This event handler is looking for when the first button is pressed, and specifically listening to the `single_push` event.
 
 ```
 Shelly.addEventHandler(function (event) {
   // for debugging
-  // console.log("Event: ",event);
+  // console.log("Event: ",JSON.stringify(event));
    
   // handle button press events
   if (typeof event === 'object' &&
@@ -202,9 +202,29 @@ Shelly.addEventHandler(function (event) {
       event.info.component === 'input:0' &&
       event.info.event === 'single_push') {
      
-     console.log("Sending range message");
-     sendMessage("RANGE");
+     console.log("Button is pressed");
    }
   
+});
+```
+
+
+## Catch the update when the output status has changed
+
+The output changes do not generate events, but status updates. This code listens to when the first output `switch:0` changes.
+
+```
+Shelly.addStatusHandler(function (status) {
+  // for debugging
+  // console.log("Status: ",JSON.stringify(status));
+  
+  // look for the status message when the switch was changed by pressing the button
+  if (typeof status === "object" && status.component === "switch:0" && status.delta) {
+      if (status.delta.output) {
+        console.log("Switch on");
+      } else {
+        console.log("Switch off");
+      } 
+  }
 });
 ```
