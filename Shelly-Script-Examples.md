@@ -151,7 +151,7 @@ let bool = false;
 ```
 
 
-## Public websevice call
+## Public websevice call - HTTP.Get
 
 This script calls a random public API which has a JSON response and toggles the output based on the value in the response.
 
@@ -169,4 +169,20 @@ This script calls a random public API which has a JSON response and toggles the 
                 };
           },
           null);
+```
+
+## Changing the value of a virtual switch (boolean)
+
+This example sets the state of a boolean:200 virtual switch to myvalue (which should be a boolean value).
+
+```
+  Shelly.call("Boolean.Set",{ id:200, value:myvalue},null,null);
+```
+
+## Changing the value of a virtual number
+
+This example sets the state of a number:200 virtual switch to myvalue.
+
+```
+  Shelly.call("Number.Set",{ id:200, value:resp.myvalue },null,null);
 ```
