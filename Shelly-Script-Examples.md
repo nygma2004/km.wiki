@@ -186,3 +186,25 @@ This example sets the state of a number:200 virtual switch to myvalue.
 ```
   Shelly.call("Number.Set",{ id:200, value:resp.myvalue },null,null);
 ```
+
+## Catch the event when the input button is pushed.
+
+This event handler is looking for when the first button is pressed, and specifically listening to the `single_push` event.
+
+```
+Shelly.addEventHandler(function (event) {
+  // for debugging
+  // console.log("Event: ",event);
+   
+  // handle button press events
+  if (typeof event === 'object' &&
+      event.info &&
+      event.info.component === 'input:0' &&
+      event.info.event === 'single_push') {
+     
+     console.log("Sending range message");
+     sendMessage("RANGE");
+   }
+  
+});
+```
