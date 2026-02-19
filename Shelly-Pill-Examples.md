@@ -2,7 +2,7 @@
 
 This page contains the links and examples shown in my Shelly Pill videos. The introduction video explains the common topics that apply to the subsequent videos to get you started and get the Pill set-up for the serial communication.
 
-[![Video](https://img.youtube.com/vi/ClO5F41lt2w/0.jpg)](https://www.youtube.com/watch?v=ClO5F41lt2w)
+[![Video](https://img.youtube.com/vi/khk10QXBE9E/0.jpg)](https://www.youtube.com/watch?v=khk10QXBE9E)
 
 Link and useful resources in general:
 - [Pill + SDS011](https://community.shelly.cloud/topic/12959-how-to-air-quality-monitor-with-the-pill-uart-sds011): connecting the Pill to an environment sensor.
