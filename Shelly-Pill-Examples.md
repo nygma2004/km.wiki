@@ -13,3 +13,6 @@ Example demo code:
 - Basic Arduino Nano sketch: [nano_counter.ino](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/nano_counter.ino)
 - Basic Arduino Nano HEX firmware file: [nano_counter.ino.hex](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/nano_counter.ino.hex)
 
+Wiring:
+![Nano wiring diagram](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/pill_uart_nano.png)
+
