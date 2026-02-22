@@ -32,3 +32,18 @@ Wiring:
 
 ![Wiring diagram](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/pill_uart_nano_i2c.png)
 
+## 03: FM Radio
+
+This project uses a TEA5767 digital FM radio module that can be controlled from Shelly: turning the radio on/off and tuning into preset stations.
+
+[![Video](https://img.youtube.com/vi/f7HhbaJ7V3I/0.jpg)](https://www.youtube.com/watch?v=f7HhbaJ7V3I)
+
+Example files:
+- Shelly script: [uart_radio.js](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/uart_radio.js)
+- Arduino Nano sketch: [nano_fm.ino](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/nano_fm.ino)
+- Arduino Nano HEX firmware file: [nano_fm.ino.hex](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/nano_fm.ino.hex)
+
+Wiring:
+
+![Wiring diagram](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/pill_uart_nano_fm.png)
+
