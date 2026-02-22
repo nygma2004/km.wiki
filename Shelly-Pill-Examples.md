@@ -16,3 +16,17 @@ Example demo code:
 Wiring:
 ![Nano wiring diagram](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/pill_uart_nano.png)
 
+## 02: I2C Sensors
+
+This project connects two I2C sensors the Nano, and sends the readings over to the Pill to update the virtual sensors
+
+[![Video](https://img.youtube.com/vi/Zv6vKcdnIRg/0.jpg)](https://www.youtube.com/watch?v=Zv6vKcdnIRg)
+
+Example files:
+- Shelly script: [uart_i2c_receive.js](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/uart_i2c_receive.js)
+- Arduino Nano sketch: [nano_SHT21_BH1750.ino](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/nano_SHT21_BH1750.ino)
+- Arduino Nano HEX firmware file: [nano_SHT21_BH1750.ino.hex](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/nano_SHT21_BH1750.ino.hex)
+
+Wiring:
+![Wiring diagram](https://github.com/nygma2004/km/blob/main/shelly_pill_examples/pill_uart_nano_i2c.png)
+
