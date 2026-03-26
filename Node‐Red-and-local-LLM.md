@@ -17,7 +17,9 @@ sudo apt-get install ffmpeg
 ollama run llama3.2
 ````
 
-5. Install my example flow: [text](url)
+5. Install my example flow: [Node-Red flow](https://github.com/nygma2004/km/blob/main/llm01.json)
+
+6. To use audio recording function in Chrome, add your dashboard URL to the "Insecure Origins treated as secure" section in [Chrome flags](chrome://flags/)
 
 [![Video](https://img.youtube.com/vi/khk10QXBE9E/0.jpg)](https://www.youtube.com/watch?v=khk10QXBE9E)
 
