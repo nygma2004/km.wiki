@@ -95,3 +95,35 @@ Setup steps in summary:
 - Add the script to the gateway and remote Shelly
 - Add the script to the gateway device: [lora_zigbee_gateway](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_zigbee_gateway.js)
 - Add the script to the remote device: [lora_zigbee_remote](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_zigbee_remote.js)
+
+## 09: Many BT sensors
+
+This time we connect more than the original BLU H&T seen in episode 06 and expand to multiple Bluetooth sensors.
+
+[![Video](https://img.youtube.com/vi/580_3R7iCPo/0.jpg)](https://www.youtube.com/watch?v=580_3R7iCPo)
+
+Setup steps in summary:
+- Create a virtual components (two number type, and one boolean type)
+- Create a virtual group and add the component to the group.
+- Pair the BT sensors to the remote Shelly
+- Add the script to the gateway and remote Shelly
+- Add the script to the gateway device: [lora_btht_gateway.js](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_btht_gateway.js)
+- Add the script to the remote device: [lora_btht_remote.js](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_btht_remote.js)
+
+## 10: 2CH output mirroring
+
+In this example both the gateway and the remote device is a 2 channel Shelly, and we map the outputs from the gateway device to the remote and vice versa.
+
+[![Video](https://img.youtube.com/vi/QiS6KP3nZ84/0.jpg)](https://www.youtube.com/watch?v=QiS6KP3nZ84)
+
+Setup steps in summary:
+- Add the script to the gateway and remote Shelly
+- Add the script to the gateway device: [lora_2ch_gateway.js](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_2ch_gateway.js)
+- Add the script to the remote device: [lora_2ch_remote.js](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_2ch_remote.js)
+
+## Bugs and Input Type
+
+Explain a coding error I made in episode 02 and explain the difference between the button and switch input type and how it changes the event types from `single_push` to `toggle`.
+
+[![Video](https://img.youtube.com/vi/wDARUlRyuvs/0.jpg)](https://www.youtube.com/watch?v=wDARUlRyuvs)
+
