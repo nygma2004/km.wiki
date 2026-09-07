@@ -127,3 +127,14 @@ Explain a coding error I made in episode 02 and explain the difference between t
 
 [![Video](https://img.youtube.com/vi/wDARUlRyuvs/0.jpg)](https://www.youtube.com/watch?v=wDARUlRyuvs)
 
+## 11: Power consumption data over Lora
+
+In this example we are pulling power consumption measure from a remote device and transferring the data over Lora.
+
+[![Video](https://img.youtube.com/vi/yn_7YPWXJVw/0.jpg)](https://www.youtube.com/watch?v=yn_7YPWXJVw)
+
+Setup steps in summary:
+- Add the script to the gateway and remote Shelly
+- Add the script to the gateway device: [lora_power_gateway.js](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_power_gateway.js)
+- Add the script to the remote device: [lora_power_remote.js](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/lora_power_remote.js)
+
