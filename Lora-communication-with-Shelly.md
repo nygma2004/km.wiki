@@ -7,6 +7,11 @@ This page contains the links and examples shown in my "How Lora works with Shell
 As mentioned in video #06 you can use the [event_handler](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/event_handler.js)
 and [status_handler](https://github.com/nygma2004/km/blob/main/shelly_lora_examples/status_handler.js) to test what event and/or status messages are sent by devices/components.
 
+In some of the videos, I used some test boards for my Shellys. If you want those, you can find them here:
+[Version A](https://www.pcbway.com/project/shareproject/Shelly_test_board_Version_A_72f8d2b0.html)
+[Version B](https://www.pcbway.com/project/shareproject/Shelly_test_board_Version_B_c81df2cc.html)
+[Version C](https://www.pcbway.com/project/shareproject/Shelly_test_board_Version_C_e91e81d7.html)
+
 ## 02: Setup
 
 The second episodes details the setup of the Shelly Lora Add-on module and discusses the Loda radio configuration basics.
